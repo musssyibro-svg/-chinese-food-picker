@@ -144,9 +144,9 @@
     .spin-card.revealing .spin-info { animation:food-info-reveal .48s .08s ease both; }
     @keyframes food-info-reveal { from { opacity:0; filter:blur(8px); transform:translateY(7px); } to { opacity:1; filter:blur(0); transform:translateY(0); } }
     .spin-card.spinning .spin-info { opacity:0; filter:blur(8px); }
-    .spin-card.spinning::after { content:"✦"; position:absolute; inset:0; z-index:2; display:grid; place-items:center; color:#bd684f; font-size:clamp(70px,18vw,128px); font-weight:900; background:radial-gradient(circle at center,rgba(255,249,240,.93),rgba(255,231,211,.86) 52%,rgba(238,209,187,.92)); animation:mystery-pulse .72s ease-in-out infinite alternate; pointer-events:none; }
+    .spin-card.spinning::after { content:"✦"; position:absolute; inset:0; z-index:2; display:grid; place-items:center; color:#bd684f; font-size:clamp(70px,18vw,128px); font-weight:900; background:radial-gradient(circle at center,rgba(255,249,240,.93),rgba(255,231,211,.86) 52%,rgba(238,209,187,.92)); background-size:220% 100%; animation:mystery-shimmer .82s ease-in-out infinite alternate; pointer-events:none; }
+    @keyframes mystery-shimmer { from { opacity:.82; background-position:0% 50%; transform:scale(.99); } to { opacity:1; background-position:100% 50%; transform:scale(1.01); } }
      .spin-card.revealing .spin-image { animation:food-reveal .62s ease both; }
-    @keyframes mystery-pulse { from { opacity:.78; transform:scale(.985); } to { opacity:1; transform:scale(1.015); } }
     @keyframes food-reveal { from { opacity:0; filter:blur(12px); transform:scale(1.045); } to { opacity:1; filter:blur(0); transform:scale(1); } }
     @media (prefers-reduced-motion: reduce) { .spin-card.spinning::after { animation:none; } .spin-image,.spin-info { transition:none; } .spin-card.revealing .spin-image { animation:none; } }
     .spin-name-cn { font-size:25px; line-height:1.1; font-weight:950; letter-spacing:-.04em; }
@@ -450,7 +450,7 @@ window.FOOD_DATABASE = [
   {id:'tomato-egg',cn:'番茄炒蛋盖饭',en:'Tomato and egg rice bowl',region:'Home-style Chinese',meal:['lunch','dinner'],mood:['comfort','fresh','lazy'],allergens:['egg','soy'],diet:['vegetarian'],dislikes:[],spice:0,homeCook:true,art:'rice',note:'Soft eggs and bright tomato sauce over rice.',recipe:['Scramble eggs until just set and set aside.','Cook chopped tomatoes with a little salt until saucy.','Return eggs to the pan and serve over rice.'],emoji:'🍳'},
   {id:'mapo-tofu',cn:'麻婆豆腐',en:'Mapo tofu',region:'Sichuan',meal:['lunch','dinner'],mood:['spicy','hearty'],allergens:['soy','wheat'],diet:['pork'],dislikes:['very-spicy'],spice:3,homeCook:true,art:'tofu',note:'Silky tofu in a bold, spicy bean sauce; meat varies by recipe.',recipe:['Gently simmer tofu cubes in a spicy bean sauce.','Add minced meat or mushrooms if desired.','Thicken lightly and serve with rice.'],emoji:'🌶️'},
   {id:'hotpot',porkRisk:true,cn:'火锅',en:'Chinese hot pot',region:'Shared meal',meal:['lunch','dinner'],mood:['spicy','comfort','hearty'],allergens:['soy','sesame','peanut','fish','crustacean'],diet:[],dislikes:['cilantro','very-spicy'],spice:3,homeCook:true,art:'hotpot',note:'A fun meal to share; broth and dipping sauces vary widely.',recipe:['Prepare a broth suitable for everyone.','Set out sliced vegetables, tofu, noodles and chosen proteins.','Cook each ingredient fully in the simmering broth.'],emoji:'🍲'},
-  {id:'malatang',porkRisk:true,cn:'麻辣烫',en:'Malatang spicy soup',region:'Sichuan / street-food favourite',meal:['lunch','dinner'],mood:['spicy','lazy','hearty'],allergens:['soy','sesame','peanut','wheat','fish','crustacean'],diet:[],dislikes:['cilantro','very-spicy'],spice:3,homeCook:false,art:'hotpot',note:'Choose-your-own ingredients in a spicy or mild broth.',emoji:'🥣'},
+  {id:'malatang',porkRisk:true,cn:'麻辣烫',en:'Malatang (spicy hot pot)',region:'Sichuan / street-food favourite',meal:['lunch','dinner'],mood:['spicy','lazy','hearty','comfort'],allergens:['soy','sesame','peanut','wheat','fish','crustacean','mollusc'],diet:[],dislikes:['cilantro','very-spicy'],spice:3,homeCook:false,art:'soup',note:'Choose-your-own ingredients simmered in a spicy or mild broth. Broth, sauces and processed meatballs can contain pork or other meat; ask the shop to confirm.',emoji:'🍲'},
   {id:'chongqing-noodles',porkRisk:true,cn:'重庆小面',en:'Chongqing noodles',region:'Chongqing',meal:['breakfast','lunch','dinner'],mood:['spicy','lazy','hearty'],allergens:['wheat','soy','sesame','peanut'],diet:[],dislikes:['cilantro','very-spicy'],spice:3,homeCook:true,art:'noodles',note:'A punchy chilli-oil noodle bowl; ask for less spice if needed.',recipe:['Cook wheat noodles and drain.','Mix soy sauce, vinegar, sesame paste and chilli oil to taste.','Toss noodles in the sauce and add scallions.'],emoji:'🍜'},
   {id:'hot-dry-noodles',cn:'热干面',en:'Wuhan hot dry noodles',region:'Wuhan / Hubei',meal:['breakfast','lunch'],mood:['hearty','lazy'],allergens:['wheat','sesame','soy'],diet:[],dislikes:['cilantro'],spice:1,homeCook:true,art:'noodles',note:'Chewy noodles coated in sesame sauce.',recipe:['Cook alkaline noodles and drain well.','Toss with sesame paste, soy sauce and a little hot water.','Top with pickled vegetables and scallion.'],emoji:'🍜'},
   {id:'liangpi',cn:'凉皮',en:'Cold skin noodles',region:'Shaanxi',meal:['lunch','dinner'],mood:['fresh','spicy'],allergens:['wheat','sesame','soy'],diet:['vegetarian'],dislikes:['cilantro','very-spicy'],spice:2,homeCook:true,art:'noodles',note:'Cool, chewy noodles with a tangy chilli-sesame dressing.',recipe:['Slice chilled liangpi noodles.','Mix vinegar, soy, sesame paste and chilli to taste.','Add cucumber strips and optional cilantro.'],emoji:'🥗'},
@@ -502,7 +502,11 @@ window.FOOD_DATABASE = [
   {id:'grilled-cold-noodles',cn:'烤冷面',en:'Grilled cold noodles',region:'Northeast China street food',meal:['lunch','dinner','snack'],mood:['comfort','hearty','surprise'],allergens:['wheat','egg','soy'],diet:[],dislikes:[],spice:1,homeCook:false,art:'noodles',note:'A chewy noodle sheet grilled with egg, sauce and optional toppings; vendor recipes vary.',emoji:'🥞'},
   {id:'rice-with-toppings',porkRisk:true,cn:'盖浇饭',en:'Rice bowl with toppings',region:'Everyday Chinese meal',meal:['lunch','dinner'],mood:['comfort','hearty','lazy'],allergens:['soy','wheat','egg'],diet:[],dislikes:[],spice:1,homeCook:true,art:'rice',note:'A bowl of rice topped with a saucy meat, vegetable, egg or tofu dish; choose your topping.',emoji:'🍚'},
   {id:'stir-fried-rice-noodles',porkRisk:true,cn:'炒河粉',en:'Stir-fried rice noodles',region:'Southern China / Cantonese favourite',meal:['lunch','dinner'],mood:['comfort','hearty','fresh'],allergens:['soy','wheat','egg'],diet:[],dislikes:[],spice:1,homeCook:true,art:'noodles',note:'Wide rice noodles stir-fried with vegetables and optional meat; ask about sauces and ingredients.',emoji:'🍜'},
-  {id:'curry-rice',cn:'咖喱饭',en:'Curry rice',region:'Chinese-Japanese curry meal',meal:['lunch','dinner'],mood:['comfort','hearty','lazy'],allergens:['soy','wheat'],diet:[],dislikes:[],spice:1,homeCook:true,art:'rice',note:'Rice served with a savoury curry sauce and optional vegetables or protein.',emoji:'🍛'}
+  {id:'curry-rice',cn:'咖喱饭',en:'Curry rice',region:'Chinese-Japanese curry meal',meal:['lunch','dinner'],mood:['comfort','hearty','lazy'],allergens:['soy','wheat'],diet:[],dislikes:[],spice:1,homeCook:true,art:'rice',note:'Rice served with a savoury curry sauce and optional vegetables or protein.',emoji:'🍛'},
+  {id:'broccoli',cn:'西兰花',en:'Broccoli',region:'Everyday vegetable side',meal:['lunch','dinner'],mood:['fresh','comfort'],allergens:[],diet:['vegetarian'],dislikes:[],spice:0,homeCook:true,art:'broccoli',note:'Broccoli can be steamed or stir-fried with garlic; restaurant sauces may contain soy or other allergens.',emoji:'🥦'},
+  {id:'chinese-greens',cn:'青菜',en:'Chinese greens',region:'Everyday Chinese vegetable dish',meal:['lunch','dinner'],mood:['fresh','comfort'],allergens:['soy','wheat'],diet:['vegetarian'],dislikes:[],spice:0,homeCook:true,art:'greens',note:'Leafy greens, often quickly stir-fried with garlic; confirm the oil and sauce used.',emoji:'🥬'},
+  {id:'corn',cn:'玉米',en:'Corn',region:'Everyday side or snack',meal:['breakfast','lunch','dinner','snack'],mood:['fresh','lazy','comfort'],allergens:[],diet:['vegetarian'],dislikes:[],spice:0,homeCook:true,art:'corn',note:'Sweet corn served steamed, boiled or grilled; toppings and seasonings vary.',emoji:'🌽'},
+  {id:'hamburger',porkRisk:true,cn:'汉堡',en:'Hamburger',region:'Fast-food favourite',meal:['lunch','dinner','snack'],mood:['hearty','lazy','comfort'],allergens:['wheat','dairy','egg','sesame'],diet:[],dislikes:[],spice:0,homeCook:false,art:'burger',note:'A bun with a patty and toppings. Patty meat and sauces vary by restaurant; check the exact ingredients.',emoji:'🍔'}
 ];
 
 </script>
@@ -647,6 +651,15 @@ window.FOOD_DATABASE = [
   "A flaky pastry with a soft custard centre.": "酥皮包裹着柔滑蛋奶馅。",
   "A smooth, milky Cantonese dessert.": "口感顺滑、奶香浓郁的广东甜品。",
   "A warm or chilled sweet red-bean dessert.": "可热食或冷藏的香甜红豆甜品。",
+  "Broccoli can be steamed or stir-fried with garlic; restaurant sauces may contain soy or other allergens.": "西兰花可以清蒸或蒜蓉炒制；餐馆酱汁可能含有大豆或其他过敏原。",
+  "Leafy greens, often quickly stir-fried with garlic; confirm the oil and sauce used.": "绿叶蔬菜通常会快速蒜蓉炒制；请确认使用的油和酱汁。",
+  "Sweet corn served steamed, boiled or grilled; toppings and seasonings vary.": "甜玉米可蒸、煮或烤制，配料和调味各有不同。",
+  "Choose-your-own ingredients simmered in a spicy or mild broth. Broth, sauces and processed meatballs can contain pork or other meat; ask the shop to confirm.": "自选食材在麻辣或清汤中烫煮。汤底、酱料和加工丸子可能含猪肉或其他肉类，请向店家确认。",
+  "A bun with a patty and toppings. Patty meat and sauces vary by restaurant; check the exact ingredients.": "面包夹肉饼和配料。肉饼肉类及酱汁因店家而异，请确认具体食材。",
+  "Everyday vegetable side": "日常蔬菜配菜", "Everyday Chinese vegetable dish": "家常中式蔬菜",
+  "Everyday side or snack": "日常配菜或小吃", "Sichuan / street-food favourite": "四川 / 街头人气美食",
+  "Fast-food favourite": "人气快餐", "Broccoli": "西兰花", "Chinese greens": "青菜",
+  "Corn": "玉米", "Malatang (spicy hot pot)": "麻辣烫", "Malatang spicy soup": "麻辣烫", "Hamburger": "汉堡",
   "A fragrant, lightly sweet cake; recipes differ by region.": "香气清雅、甜度适中的糕点，各地做法不同。",
   "Crisp outside, soft inside, and easy to share.": "外脆内软，很适合分享。",
   "A tangy, refreshing drink often served with rich food.": "酸甜清爽的饮品，常搭配浓郁菜品。",
@@ -992,7 +1005,7 @@ window.FOOD_DATABASE = [
 
   function foodById(id) { return DB.find(food => food.id === id); }
   // Food photos are packaged into the Pages site during deployment and served locally.
-  const FOOD_PHOTO_CATEGORIES = new Set(['dumpling','drink','street','egg','soup','noodles','rice','stirfry','tofu','fish','skewer','greens','dessert']);
+  const FOOD_PHOTO_CATEGORIES = new Set(['dumpling','drink','street','egg','soup','noodles','rice','stirfry','tofu','fish','skewer','greens','dessert','broccoli','corn','burger']);
   const FALLBACK_FOOD_PHOTOS = ['food-images/chinese-feast.jpg','food-images/noodles.jpg'];
   function imagePath(food) {
     const category = food && FOOD_PHOTO_CATEGORIES.has(food.art) ? food.art : 'stirfry';
@@ -1111,8 +1124,8 @@ window.FOOD_DATABASE = [
     const mood = state.mood;
     const weights = pool.map(food => {
       let weight = 1;
-      if (mood !== 'surprise' && food.mood.includes(mood)) weight += 3.2;
-      if (state.plan === 'maybe-cook' && food.homeCook) weight *= 0.32;
+      if (mood !== 'surprise' && food.mood.includes(mood)) weight += 1.25;
+      if (state.plan === 'maybe-cook' && food.homeCook) weight *= 0.65;
       if (state.meal === 'snack' && ['dessert', 'drink'].some(tag => food.meal.includes(tag))) weight *= 1.1;
       return Math.max(0.05, weight);
     });
@@ -1254,7 +1267,7 @@ window.FOOD_DATABASE = [
     }
     // Gently reduce repeats from the last few chosen meals when there are plenty of alternatives.
     if (candidates.length > 5) {
-      const fresh = candidates.filter(food => !state.history.slice(0, 5).includes(food.id));
+      const fresh = candidates.filter(food => !state.history.slice(0, 10).includes(food.id));
       if (fresh.length >= 3) candidates = fresh;
     }
     const winner = weightedPick(candidates);
