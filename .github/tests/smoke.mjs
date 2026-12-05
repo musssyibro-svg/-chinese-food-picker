@@ -62,6 +62,18 @@ try {
     if (!foods.includes(name)) throw new Error('Requested food is missing: ' + name);
   }
 
+  // Newly requested dishes and their dedicated local photographs must be present.
+  const requestedFoods = await page.evaluate(() => window.FOOD_DATABASE.map(food => food.cn));
+  for (const name of ['西兰花','青菜','玉米','麻辣烫','汉堡']) {
+    if (!requestedFoods.includes(name)) throw new Error('Requested food missing: ' + name);
+  }
+  for (const photo of ['broccoli.jpg','greens.jpg','corn.jpg','burger.jpg']) {
+    const response = await page.request.get('http://127.0.0.1:4173/food-images/' + photo);
+    if (!response.ok()) throw new Error('New food photo missing: ' + photo);
+    const bytes = await response.body();
+    if (bytes.length < 10000) throw new Error('New food photo appears incomplete: ' + photo);
+  }
+
   // Main flow: mood -> roulette -> result -> favourite -> reroll.
   await page.locator('#to-mood').click();
   if (!await page.locator('#screen-mood').evaluate(el => el.classList.contains('active'))) throw new Error('Next button did not open mood screen');
