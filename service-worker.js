@@ -1,5 +1,5 @@
 /* Offline-first service worker for the Chinese Food Picker. */
-const CACHE_NAME = 'chinese-food-picker-v6';
+const CACHE_NAME = 'chinese-food-picker-v7';
 const APP_FILES = [
   './',
   './index.html',
@@ -21,7 +21,10 @@ const APP_FILES = [
   './food-images/tofu.jpg',
   './food-images/fish.jpg',
   './food-images/greens.jpg',
-  './food-images/dessert.jpg'
+  './food-images/dessert.jpg',
+  './food-images/broccoli.jpg',
+  './food-images/corn.jpg',
+  './food-images/burger.jpg'
 ];
 
 self.addEventListener('install', event => {
