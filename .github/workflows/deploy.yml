@@ -39,6 +39,10 @@ jobs:
           curl -fLsS --retry 2 'https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=1200' -o _site/food-images/noodles.jpg
           curl -fLsS --retry 2 'https://images.pexels.com/photos/2347311/pexels-photo-2347311.jpeg?auto=compress&cs=tinysrgb&w=1200' -o _site/food-images/rice.jpg
           curl -fLsS --retry 2 'https://s.hdnux.com/photos/01/33/62/66/24063381/5/ratio3x2_1920.jpg' -o _site/food-images/skewer.jpg
+          curl -fLsS --retry 2 'https://images.pexels.com/photos/5266096/pexels-photo-5266096.jpeg?auto=compress&cs=tinysrgb&w=1200' -o _site/food-images/broccoli.jpg
+          curl -fLsS --retry 2 'https://images.pexels.com/photos/9219081/pexels-photo-9219081.jpeg?auto=compress&cs=tinysrgb&w=1200' -o _site/food-images/greens.jpg
+          curl -fLsS --retry 2 'https://images.pexels.com/photos/13422465/pexels-photo-13422465.jpeg?auto=compress&cs=tinysrgb&w=1200' -o _site/food-images/corn.jpg
+          curl -fLsS --retry 2 'https://images.pexels.com/photos/5864305/pexels-photo-5864305.jpeg?auto=compress&cs=tinysrgb&w=1200' -o _site/food-images/burger.jpg
 
           # Share a real photo across closely related categories when a dedicated
           # photo isn't needed; every dish category still resolves to a real image.
@@ -46,14 +50,18 @@ jobs:
           cp _site/food-images/rice.jpg _site/food-images/stirfry.jpg
           cp _site/food-images/chinese-feast.jpg _site/food-images/tofu.jpg
           cp _site/food-images/chinese-feast.jpg _site/food-images/fish.jpg
-          cp _site/food-images/rice.jpg _site/food-images/greens.jpg
           cp _site/food-images/egg.jpg _site/food-images/dessert.jpg
+          cp _site/food-images/chinese-feast.jpg _site/food-images/tofu.jpg
 
           test -s _site/food-images/chinese-feast.jpg
           test -s _site/food-images/dumpling.jpg
           test -s _site/food-images/noodles.jpg
           test -s _site/food-images/stirfry.jpg
           test -s _site/food-images/dessert.jpg
+          test -s _site/food-images/broccoli.jpg
+          test -s _site/food-images/greens.jpg
+          test -s _site/food-images/corn.jpg
+          test -s _site/food-images/burger.jpg
 
           # Validate every packaged photo, not only a few representative files.
           for photo in _site/food-images/*.jpg; do
