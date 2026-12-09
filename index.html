@@ -1455,7 +1455,7 @@ window.FOOD_DATABASE = [
       isSpinning = false;
       $('#back-mood').disabled = false;
       $('#spin-button').disabled = false;
-      renderResult(winner);
+      renderResult(revealedFood);
       setRerollCounter();
       setTimeout(() => $('#spin-card').classList.remove('revealing'), 450);
     }, revealDelay);
