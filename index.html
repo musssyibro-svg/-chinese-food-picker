@@ -506,7 +506,8 @@ window.FOOD_DATABASE = [
   {id:'broccoli',cn:'西兰花',en:'Broccoli',region:'Everyday vegetable side',meal:['lunch','dinner'],mood:['fresh','comfort'],allergens:[],diet:['vegetarian'],dislikes:[],spice:0,homeCook:true,art:'broccoli',note:'Broccoli can be steamed or stir-fried with garlic; restaurant sauces may contain soy or other allergens.',emoji:'🥦'},
   {id:'chinese-greens',cn:'青菜',en:'Chinese greens',region:'Everyday Chinese vegetable dish',meal:['lunch','dinner'],mood:['fresh','comfort'],allergens:['soy','wheat'],diet:['vegetarian'],dislikes:[],spice:0,homeCook:true,art:'greens',note:'Leafy greens, often quickly stir-fried with garlic; confirm the oil and sauce used.',emoji:'🥬'},
   {id:'corn',cn:'玉米',en:'Corn',region:'Everyday side or snack',meal:['breakfast','lunch','dinner','snack'],mood:['fresh','lazy','comfort'],allergens:[],diet:['vegetarian'],dislikes:[],spice:0,homeCook:true,art:'corn',note:'Sweet corn served steamed, boiled or grilled; toppings and seasonings vary.',emoji:'🌽'},
-  {id:'hamburger',porkRisk:true,cn:'汉堡',en:'Hamburger',region:'Fast-food favourite',meal:['lunch','dinner','snack'],mood:['hearty','lazy','comfort'],allergens:['wheat','dairy','egg','sesame'],diet:[],dislikes:[],spice:0,homeCook:false,art:'burger',note:'A bun with a patty and toppings. Patty meat and sauces vary by restaurant; check the exact ingredients.',emoji:'🍔'}
+  {id:'hamburger',porkRisk:true,cn:'汉堡',en:'Hamburger',region:'Fast-food favourite',meal:['lunch','dinner','snack'],mood:['hearty','lazy','comfort'],allergens:['wheat','dairy','egg','sesame'],diet:[],dislikes:[],spice:0,homeCook:false,art:'burger',note:'A bun with a patty and toppings. Patty meat and sauces vary by restaurant; check the exact ingredients.',emoji:'🍔'},
+  {id:'school-canteen-rice-plate',canteenPlate:true,cn:'学校食堂自选饭盘',en:'School canteen rice plate',region:'School canteen / rice plate',meal:['lunch','dinner'],mood:['comfort','fresh','hearty','lazy','surprise'],allergens:[],diet:['vegetarian'],dislikes:[],spice:0,homeCook:false,art:'rice',note:'A random rice-plate combination with one base, one protein, vegetables and an optional soup. Ask the canteen about sauces, broth, oil and shared cooking equipment.',emoji:'🍱'}
 ];
 
 </script>
@@ -514,6 +515,48 @@ window.FOOD_DATABASE = [
 (() => {
   'use strict';
   const DB = Array.isArray(window.FOOD_DATABASE) ? window.FOOD_DATABASE : [];
+
+  const CANTEEN_COMPONENTS = {
+    bases: [
+      {cn:'白米饭',en:'Steamed white rice',allergens:[],diet:['vegetarian'],spice:0},
+      {cn:'糙米饭',en:'Brown rice',allergens:[],diet:['vegetarian'],spice:0},
+      {cn:'蛋炒饭',en:'Egg fried rice',allergens:['egg','soy'],diet:['vegetarian'],spice:0,porkRisk:true}
+    ],
+    proteins: [
+      {cn:'番茄炒蛋',en:'Scrambled eggs with tomato',allergens:['egg'],diet:['vegetarian'],spice:0},
+      {cn:'水煮蛋',en:'Boiled egg',allergens:['egg'],diet:['vegetarian'],spice:0},
+      {cn:'煎蛋',en:'Fried egg',allergens:['egg'],diet:['vegetarian'],spice:0},
+      {cn:'红烧鱼',en:'Braised fish',allergens:['fish','soy','wheat'],diet:['seafood'],spice:1},
+      {cn:'清蒸鱼',en:'Steamed fish',allergens:['fish'],diet:['seafood'],spice:0},
+      {cn:'烤鱼',en:'Grilled fish',allergens:['fish','soy'],diet:['seafood'],spice:1},
+      {cn:'炸鱼排',en:'Fried fish fillet',allergens:['fish','wheat','egg'],diet:['seafood'],spice:0},
+      {cn:'炒鸡片',en:'Stir-fried chicken slices',allergens:['soy'],diet:['chicken'],spice:1},
+      {cn:'红烧鸡块',en:'Braised chicken',allergens:['soy','wheat'],diet:['chicken'],spice:1},
+      {cn:'烤鸡',en:'Roast chicken',allergens:[],diet:['chicken'],spice:0},
+      {cn:'青椒牛肉',en:'Beef with green pepper',allergens:['soy'],diet:['beef'],spice:1},
+      {cn:'红烧牛肉',en:'Braised beef',allergens:['soy','wheat'],diet:['beef'],spice:1},
+      {cn:'洋葱牛肉',en:'Beef with onion',allergens:['soy'],diet:['beef'],spice:0,dislikes:['onion']}
+    ],
+    vegetables: [
+      {cn:'清炒小白菜',en:'Stir-fried bok choy',allergens:['soy'],diet:['vegetarian'],spice:0},
+      {cn:'清炒白菜',en:'Stir-fried Chinese cabbage',allergens:['soy'],diet:['vegetarian'],spice:0},
+      {cn:'清炒菠菜',en:'Stir-fried spinach',allergens:['soy'],diet:['vegetarian'],spice:0},
+      {cn:'凉拌黄瓜',en:'Cucumber salad',allergens:['sesame','soy'],diet:['vegetarian'],spice:0,dislikes:['garlic']},
+      {cn:'香煎土豆片',en:'Pan-fried potato slices',allergens:['soy'],diet:['vegetarian'],spice:0},
+      {cn:'酸辣土豆丝',en:'Hot-and-sour shredded potatoes',allergens:['soy'],diet:['vegetarian'],spice:1},
+      {cn:'干煸四季豆',en:'Stir-fried green beans',allergens:['soy'],diet:['vegetarian'],spice:1},
+      {cn:'蒜香茄子',en:'Garlic eggplant',allergens:['soy'],diet:['vegetarian'],spice:0,dislikes:['garlic']},
+      {cn:'家常豆腐',en:'Braised tofu',allergens:['soy'],diet:['vegetarian'],spice:1},
+      {cn:'木耳炒青菜',en:'Wood-ear mushroom and greens',allergens:['soy'],diet:['vegetarian'],spice:0,dislikes:['mushroom']},
+      {cn:'冬瓜汤',en:'Winter melon soup',allergens:['soy'],diet:[],spice:0,porkRisk:true}
+    ],
+    soups: [
+      {cn:'番茄蛋汤',en:'Tomato and egg soup',allergens:['egg'],diet:['vegetarian'],spice:0,porkRisk:true},
+      {cn:'豆腐汤',en:'Tofu soup',allergens:['soy'],diet:['vegetarian'],spice:0,porkRisk:true},
+      {cn:'紫菜蛋汤',en:'Seaweed and egg soup',allergens:['egg','fish'],diet:['vegetarian'],spice:0,porkRisk:true}
+    ]
+  };
+
 
   const LANGUAGE_KEY = 'chineseFoodPickerLanguage';
   const EN_ZH = {
@@ -913,6 +956,7 @@ window.FOOD_DATABASE = [
     currentLanguage = language === 'en' ? 'en' : 'zh';
     try { localStorage.setItem(LANGUAGE_KEY, currentLanguage); } catch (_) {}
     localizePage();
+    if (selectedFood && typeof renderResult === 'function') renderResult(selectedFood);
   }
   // Do not observe every text mutation: rewriting the whole page on each DOM
   // update made interactive controls feel frozen. Re-translate after user actions,
@@ -949,7 +993,7 @@ window.FOOD_DATABASE = [
   const defaultState = () => ({
     meal: 'dinner', plan: 'takeout', mode: 'solo', person: 'me', mood: 'surprise',
     profiles: { me: emptyProfile(), partner: emptyProfile() },
-    favorites: [], history: []
+    favorites: [], history: [], drawHistory: [], shuffleBag: [], shuffleBagKey: '', lastDrawId: ''
   });
   let state = loadState();
   let selectedFood = null;
@@ -978,7 +1022,12 @@ window.FOOD_DATABASE = [
         mood: Object.prototype.hasOwnProperty.call(MOODS, saved.mood) ? saved.mood : 'surprise',
         profiles: { me: mergeProfile('me'), partner: mergeProfile('partner') },
         favorites: Array.isArray(saved.favorites) ? saved.favorites.filter(id => DB.some(f => f.id === id)) : [],
-        history: Array.isArray(saved.history) ? saved.history.filter(id => DB.some(f => f.id === id)).slice(0, 12) : []
+        history: Array.isArray(saved.history) ? saved.history.filter(id => DB.some(f => f.id === id)).slice(0, 12) : [],
+        drawHistory: Array.isArray(saved.drawHistory) ? saved.drawHistory.filter(id => DB.some(f => f.id === id)).slice(0, 18) :
+          (Array.isArray(saved.history) ? saved.history.filter(id => DB.some(f => f.id === id)).slice(0, 12) : []),
+        shuffleBag: Array.isArray(saved.shuffleBag) ? saved.shuffleBag.filter(id => DB.some(f => f.id === id)) : [],
+        shuffleBagKey: typeof saved.shuffleBagKey === 'string' ? saved.shuffleBagKey : '',
+        lastDrawId: typeof saved.lastDrawId === 'string' ? saved.lastDrawId : ''
       };
     } catch (_error) {
       return base;
@@ -1102,9 +1151,141 @@ window.FOOD_DATABASE = [
     return food.meal.includes(state.meal);
   }
 
+  function randomUnit() {
+    try {
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        const sample = new Uint32Array(1);
+        window.crypto.getRandomValues(sample);
+        return sample[0] / 4294967296;
+      }
+    } catch (_) {}
+    return Math.random();
+  }
+
+  function randomIndex(length) {
+    return Math.floor(randomUnit() * length);
+  }
+
+  function canteenComponentAllowed(component, prefs) {
+    if ((component.allergens || []).some(tag => prefs.allergies.includes(tag))) return false;
+    if (prefs.diet.includes('vegetarian') && !(component.diet || []).includes('vegetarian')) return false;
+    const avoids = prefs.diet.filter(tag => !['vegetarian', 'pork'].includes(tag));
+    if ((component.diet || []).some(tag => avoids.includes(tag))) return false;
+    if (prefs.diet.includes('pork') && component.porkRisk === true) return false;
+    if ((component.dislikes || []).some(tag => prefs.dislikes.includes(tag))) return false;
+    if ((component.spice || 0) > prefs.maxSpice) return false;
+    return true;
+  }
+
+  function canteenComponentPools(prefs) {
+    return {
+      bases: CANTEEN_COMPONENTS.bases.filter(item => canteenComponentAllowed(item, prefs)),
+      proteins: CANTEEN_COMPONENTS.proteins.filter(item => canteenComponentAllowed(item, prefs)),
+      vegetables: CANTEEN_COMPONENTS.vegetables.filter(item => canteenComponentAllowed(item, prefs)),
+      soups: CANTEEN_COMPONENTS.soups.filter(item => canteenComponentAllowed(item, prefs))
+    };
+  }
+
+  function canGenerateCanteenPlate(prefs) {
+    const pools = canteenComponentPools(prefs);
+    return pools.bases.length > 0 && pools.proteins.length > 0 && pools.vegetables.length > 0;
+  }
+
+  function chooseComponent(pool) {
+    if (!pool.length) return null;
+    return pool[randomIndex(pool.length)];
+  }
+
+  function buildCanteenPlate(template, prefs = effectivePreferences()) {
+    const pools = canteenComponentPools(prefs);
+    if (!pools.bases.length || !pools.proteins.length || !pools.vegetables.length) return null;
+    const base = chooseComponent(pools.bases);
+    const protein = chooseComponent(pools.proteins);
+    const vegetables = [chooseComponent(pools.vegetables)];
+    const remainingVegetables = pools.vegetables.filter(item => item !== vegetables[0]);
+    if (remainingVegetables.length && randomUnit() < 0.68) vegetables.push(chooseComponent(remainingVegetables));
+    const soup = pools.soups.length && randomUnit() < 0.36 ? chooseComponent(pools.soups) : null;
+    const parts = [base, protein, ...vegetables, ...(soup ? [soup] : [])];
+    const allergens = [...new Set(parts.flatMap(item => item.allergens || []))];
+    const cnDetails = [base.cn, protein.cn, ...vegetables.map(item => item.cn), ...(soup ? [soup.cn] : [])];
+    const enDetails = [base.en, protein.en, ...vegetables.map(item => item.en), ...(soup ? [soup.en] : [])];
+    const noteCn = '本次食堂随机搭配：' + cnDetails.join('、') +
+      '。食堂的酱汁、汤底、食用油和共用厨具可能不同，点餐前请向档口确认食材。';
+    const noteEn = 'Your canteen plate: ' + enDetails.join(' + ') +
+      '. Sauces, broth, cooking oil and shared equipment vary by stall; confirm ingredients before ordering.';
+    return {
+      ...template,
+      cn: '食堂随机盖饭',
+      en: 'Random school canteen rice plate',
+      note: noteEn,
+      noteCn,
+      plateParts: { base, protein, vegetables, soup },
+      allergens,
+      porkRisk: parts.some(item => item.porkRisk === true),
+      diet: parts.every(item => (item.diet || []).includes('vegetarian')) ? ['vegetarian'] : [],
+      spice: Math.max(...parts.map(item => item.spice || 0))
+    };
+  }
+
+  function weightedShuffle(pool) {
+    const remaining = pool.slice();
+    const ordered = [];
+    while (remaining.length) {
+      const next = weightedPick(remaining);
+      ordered.push(next.id);
+      remaining.splice(remaining.findIndex(item => item.id === next.id), 1);
+    }
+    return ordered;
+  }
+
+  function drawFromShuffleBag(pool) {
+    const byId = new Map(pool.map(food => [food.id, food]));
+    const poolKey = [state.meal, state.plan, state.mood, ...Array.from(byId.keys()).sort()].join('|');
+    if (state.shuffleBagKey !== poolKey) {
+      const recent = new Set((state.drawHistory || []).slice(0, 12));
+      let freshPool = pool.filter(food => !recent.has(food.id));
+      if (freshPool.length < Math.min(4, pool.length)) freshPool = pool.slice();
+      state.shuffleBag = weightedShuffle(freshPool);
+      state.shuffleBagKey = poolKey;
+      if (state.shuffleBag.length > 1 && state.shuffleBag[0] === state.lastDrawId) {
+        const swapIndex = 1 + randomIndex(state.shuffleBag.length - 1);
+        [state.shuffleBag[0], state.shuffleBag[swapIndex]] = [state.shuffleBag[swapIndex], state.shuffleBag[0]];
+      }
+    }
+
+    const allowedIds = new Set(byId.keys());
+    state.shuffleBag = (state.shuffleBag || []).filter(id => allowedIds.has(id) && !seenThisRound.includes(id));
+    if (!state.shuffleBag.length) {
+      let cycle = pool.filter(food => !seenThisRound.includes(food.id));
+      if (!cycle.length) {
+        seenThisRound = [];
+        cycle = pool.slice();
+      }
+      state.shuffleBag = weightedShuffle(cycle);
+      if (state.shuffleBag.length > 1 && state.shuffleBag[0] === state.lastDrawId) {
+        const swapIndex = 1 + randomIndex(state.shuffleBag.length - 1);
+        [state.shuffleBag[0], state.shuffleBag[swapIndex]] = [state.shuffleBag[swapIndex], state.shuffleBag[0]];
+      }
+      state.shuffleBagKey = poolKey;
+    }
+
+    const chosenId = state.shuffleBag.shift();
+    if (!chosenId) return null;
+    seenThisRound.push(chosenId);
+    state.drawHistory = [chosenId, ...(state.drawHistory || []).filter(id => id !== chosenId)].slice(0, 18);
+    state.lastDrawId = chosenId;
+    persist();
+    return byId.get(chosenId) || null;
+  }
+
+  function materializeFood(food) {
+    return food && food.canteenPlate ? buildCanteenPlate(food) : food;
+  }
+
   function getEligiblePool() {
     const prefs = effectivePreferences();
     return DB.filter(food => {
+      if (food.canteenPlate && !canGenerateCanteenPlate(prefs)) return false;
       if (!mealMatches(food)) return false;
       if (state.plan === 'cook' && !food.homeCook) return false;
       if (food.allergens.some(allergen => prefs.allergies.includes(allergen))) return false;
@@ -1131,14 +1312,7 @@ window.FOOD_DATABASE = [
     });
     const total = weights.reduce((sum, value) => sum + value, 0);
     // Prefer browser entropy for independent, unbiased draws; fall back for older webviews.
-    let unit = Math.random();
-    try {
-      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
-        const sample = new Uint32Array(1);
-        window.crypto.getRandomValues(sample);
-        unit = sample[0] / 4294967296;
-      }
-    } catch (_) {}
+    const unit = randomUnit();
     let r = unit * total;
     for (let index = 0; index < pool.length; index++) {
       r -= weights[index];
@@ -1206,7 +1380,7 @@ window.FOOD_DATABASE = [
 
   function renderResult(food) {
     $('#result-title').textContent = `${food.cn} — this could be the one.`;
-    $('#result-note').textContent = food.note;
+    $('#result-note').textContent = currentLanguage === 'zh' && food.noteCn ? food.noteCn : food.note;
     const tags = [];
     tags.push(food.region);
     tags.push(food.spice === 0 ? 'Mild' : food.spice === 1 ? 'A little kick' : food.spice === 2 ? 'Spicy' : 'Very spicy');
@@ -1259,27 +1433,24 @@ window.FOOD_DATABASE = [
     $('#done-message').classList.remove('visible');
     $('#spin-card').classList.add('spinning');
 
-    let candidates = pool.filter(food => !seenThisRound.includes(food.id));
-    if (!candidates.length) {
-      candidates = pool;
-      if (pool.length === 1) toast('This is the only match that fits every filter.');
-      else toast('You’ve seen the whole shortlist — duplicates are possible now.');
+    const winner = drawFromShuffleBag(pool);
+    if (!winner) {
+      isSpinning = false;
+      $('#spin-card').classList.remove('spinning');
+      $('#spin-button').disabled = false;
+      $('#back-mood').disabled = false;
+      toast('Could not find a matching dish. Please review your filters.');
+      return;
     }
-    // Gently reduce repeats from the last few chosen meals when there are plenty of alternatives.
-    if (candidates.length > 5) {
-      const fresh = candidates.filter(food => !state.history.slice(0, 10).includes(food.id));
-      if (fresh.length >= 3) candidates = fresh;
-    }
-    const winner = weightedPick(candidates);
     // Keep the selected dish hidden while the mystery veil fades in.
     // No intermediate candidates are shown, so the final pick remains a surprise.
     const revealDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 180 : 1050;
     setTimeout(() => {
       $('#spin-card').classList.remove('spinning');
       $('#spin-card').classList.add('revealing');
-      renderSpinFood(winner);
-      selectedFood = winner;
-      seenThisRound.push(winner.id);
+      const revealedFood = materializeFood(winner);
+      renderSpinFood(revealedFood);
+      selectedFood = revealedFood;
       hasSpun = true;
       isSpinning = false;
       $('#back-mood').disabled = false;
@@ -1413,10 +1584,14 @@ window.FOOD_DATABASE = [
   }
 
   function resetPreferences() {
-    const keep = { favorites: state.favorites.slice(), history: state.history.slice() };
+    const keep = { favorites: state.favorites.slice(), history: state.history.slice(), drawHistory: (state.drawHistory || []).slice() };
     state = defaultState();
     state.favorites = keep.favorites;
     state.history = keep.history;
+    state.drawHistory = keep.drawHistory;
+    state.shuffleBag = [];
+    state.shuffleBagKey = '';
+    state.lastDrawId = keep.drawHistory[0] || '';
     persist();
     renderBasicSettings();
     renderPreferenceControls();
@@ -1535,6 +1710,14 @@ window.FOOD_DATABASE = [
   // Renderers set a few dynamic labels after language initialization, so apply
   // the first-visit language once more after the initial UI has finished rendering.
   scheduleLocalization();
+
+  if (new URLSearchParams(location.search).get('smoke') === '1') {
+    window.__foodPickerTest = {
+      drawSequence: count => Array.from({ length: count }, () => drawFromShuffleBag(getEligiblePool())?.id || null),
+      buildCanteenPlate: () => buildCanteenPlate(foodById('school-canteen-rice-plate')),
+      eligibleFoods: () => getEligiblePool().map(food => food.id)
+    };
+  }
 
   // When hosted on HTTPS, cache the app shell for repeat offline use. file:// use already loads local assets directly.
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
